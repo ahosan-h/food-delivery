@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Food } from './schema/food.schema';
 import { Model } from 'mongoose';
+import { CreateFoodDto } from './dto/create-food.dto';
 
 @Injectable()
 export class FoodsService {
@@ -10,7 +11,7 @@ export class FoodsService {
     private foodModel: Model<Food>,
   ) {}
 
-  async create(data: { name: string; price: number }) {
+  async create(data: CreateFoodDto) {
     const food = await this.foodModel.create(data);
     return food;
   }

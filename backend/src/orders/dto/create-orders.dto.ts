@@ -5,5 +5,5 @@ export class CreateOrderDto {
 
   foodId!: string;
 
-  quantity!: string;
+  quantity!: number;
 }

@@ -19,4 +19,8 @@ export class FoodsService {
   async findAll() {
     return await this.foodModel.find();
   }
+
+  async findOne(id: string) {
+    return await this.foodModel.findById(id);
+  }
 }
